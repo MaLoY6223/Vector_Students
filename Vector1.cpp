@@ -1,9 +1,10 @@
-﻿#include <iostream>
+#include <iostream>
 #include <string>
 #include <fstream>
 #include <Windows.h>
 #include <limits>
 #include <vector>
+#include <algorithm>
 
 using namespace std;
 
@@ -88,6 +89,13 @@ string getValidatedString(const string& prompt, bool isName = false)
     }
 }
 
+void SortStudents()
+{
+    sort(students.begin(), students.end(), [](const Student& a, const Student& b) {
+        return a.name < b.name;
+        });
+}
+
 void saveToFile()
 {
     ofstream fout(FILE_OF_DATA);
@@ -116,6 +124,7 @@ void loadFile()
 
     int count;
     fin >> count;
+    students.reserve(count);
     if (fin.fail() || count < 0)
     {
         cout << "Ошибка чтения файла: некорректное количество студентов\n";
@@ -138,6 +147,7 @@ void loadFile()
         students.push_back(s);
     }
     fin.close();
+    SortStudents();
 }
 
 void showMenu()
@@ -189,6 +199,9 @@ void addStudent()
 
     cout << "Студент " << s.name << " " << s.surname << " успешно добавлен.\n";
     saveToFile();
+    students.push_back(s);
+    SortStudents();
+
 }
 
 void searchStudents()
@@ -253,6 +266,7 @@ void changeStudent()
     }
 
     cout << "Данные студента успешно обновлены.\n";
+    SortStudents();
     saveToFile();
 }
 
